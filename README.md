@@ -37,6 +37,8 @@ Qwen과 SAM 3는 사진만 볼 수 있는 모델이다. 그래서 3D 복원에 �
 | 2. 윤곽 따기 | 상자와 겹치는 SAM 3 마스크를 골라 부위의 윤곽을 얻는다. 밑단처럼 Fashionpedia에 없는 부위는 옷 안에서의 위치로 정한다. | `scripts/rewear_parts_mask.py` |
 | 3. 3D로 옮기기 | 여러 장면의 마스크를 3D 옷에 겹쳐, 점마다 다수결로 부위를 정한다. | `scripts/rewear_parts_3d.py` |
 
+원본 사진: [`samples/A_photo`](samples/A_photo)
+
 같은 방법이라도 스캔마다 결과가 달랐다. 다른 스캔에서는 한쪽 소매가 몸판에 붙고 주머니가 모두 빠졌다. 그래서 사람의 자세를 거쳐 옮기는 방식(`scripts/rewear_parts_body.py`)도 만들었다.
 
 <br>
@@ -56,7 +58,7 @@ GarmentCodeData의 합성 옷 3,088벌(학습 2,780, 검증 308)로 3D 옷의 �
 
 보정하자 잘못 칠해진 곳은 사라졌고, 플리스는 소매와 소매 끝단이 나뉘었다. 하지만 모델이 찾지 못한 부위까지 살릴 수는 없어서, 플리스의 앞쪽 밑단은 거의 빠졌고 바지는 허리와 밑단이 나뉘지 않았다.
 
-코드: `notebooks/4_parts_pointnet2.ipynb`
+코드: `notebooks/4_parts_pointnet2.ipynb`<br>원본 3D 옷: [`samples/B_3d`](samples/B_3d)
 
 <br>
 
@@ -88,7 +90,7 @@ python scripts/rewear_parts_mask.py <스캔 폴더> <옷 이름> <결과 폴더>
 python scripts/rewear_parts_3d.py <스캔 폴더> <옷 이름> <결과 폴더>
 ```
 
-학습된 가중치와 스캔 파일은 용량과 초상권 문제로 포함하지 않았다. 그래서 방법 A의 코드와 노트북 4의 7번 셀부터는 직접 만든 스캔이 있어야 실행된다.
+시험에 쓴 옷의 원본 사진과 3D 옷은 `samples`에 넣었다. 학습된 가중치와 스캔 폴더 전체(영상, 옷 마스크, 몸 모델)는 용량과 초상권 문제로 포함하지 않았다. 그래서 방법 A의 코드와 노트북 4의 7번 셀부터는 직접 만든 스캔이 있어야 실행된다.
 
 <br>
 
@@ -117,6 +119,10 @@ python scripts/rewear_parts_3d.py <스캔 폴더> <옷 이름> <결과 폴더>
   scripts/rewear_s3o_seg.py            자를 위치 찾기
   scripts/rewear_flatten.py            LSCM, ARAP
   scripts/rewear_s3o_clean.py          외곽선 정리
+
+samples/                               시험에 쓴 원본
+  A_photo/                             Qwen에 넣은 영상 장면 (후드티, 카고바지)
+  B_3d/                                PointNet++에 넣은 3D 옷과 촬영 장면 (플리스, 바지)
 
 results/                               그래프, 부위별 IoU 표, 학습 로그
 images/                                README 그림
