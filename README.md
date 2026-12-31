@@ -47,9 +47,13 @@ Qwen과 SAM 3는 사진만 볼 수 있는 모델이다. 그래서 3D 복원에 �
 
 GarmentCodeData의 합성 옷 3,088벌(학습 2,780, 검증 308)로 3D 옷의 점마다 부위를 분류하게 학습했다. 합성 옷에서는 점 정확도가 93.6%였다.
 
-![PointNet++로 3D 옷을 바로 나눈 결과](images/pointnet2_3d.gif)
+![시험에 쓴 플리스와 바지를 입고 촬영한 장면](images/pointnet2_source.jpg)
 
 *앞의 테스트 옷과 다른 착장임*
+
+이 옷을 영상으로 찍어 3D로 복원한 뒤, 사진 없이 3D만 넣어 부위를 나눴다.
+
+![PointNet++로 3D 옷을 바로 나눈 결과](images/pointnet2_3d.gif)
 
 색은 방법 A와 같고, 회색은 몸판과 다리이다. 모델은 플리스의 허리 뒤쪽과 바지의 허벅지까지 밴드로 잘못 분류했다. 그래서 부위가 있을 수 있는 위치를 정해 결과를 보정했다.
 
@@ -58,7 +62,7 @@ GarmentCodeData의 합성 옷 3,088벌(학습 2,780, 검증 308)로 3D 옷의 �
 
 보정하자 잘못 칠해진 곳은 사라졌고, 플리스는 소매와 소매 끝단이 나뉘었다. 하지만 모델이 찾지 못한 부위까지 살릴 수는 없어서, 플리스의 앞쪽 밑단은 거의 빠졌고 바지는 허리와 밑단이 나뉘지 않았다.
 
-코드: `notebooks/4_parts_pointnet2.ipynb`<br>원본 3D 옷: [`samples/B_3d`](samples/B_3d)
+코드: `notebooks/4_parts_pointnet2.ipynb`<br>원본 사진: [`samples/B_photo`](samples/B_photo)<br>복원한 3D 옷: [`samples/B_3d`](samples/B_3d)
 
 <br>
 
@@ -90,7 +94,7 @@ python scripts/rewear_parts_mask.py <스캔 폴더> <옷 이름> <결과 폴더>
 python scripts/rewear_parts_3d.py <스캔 폴더> <옷 이름> <결과 폴더>
 ```
 
-시험에 쓴 옷의 원본 사진과 3D 옷은 `samples`에 넣었다. 학습된 가중치와 스캔 폴더 전체(영상, 옷 마스크, 몸 모델)는 용량과 초상권 문제로 포함하지 않았다. 그래서 방법 A의 코드와 노트북 4의 7번 셀부터는 직접 만든 스캔이 있어야 실행된다.
+시험에 쓴 옷의 원본 사진과 방법 B에 넣은 3D 옷은 `samples`에 넣었다. 학습된 가중치와 스캔 폴더 전체(영상, 옷 마스크, 몸 모델)는 용량과 초상권 문제로 포함하지 않았다. 그래서 방법 A의 코드와 노트북 4의 7번 셀부터는 직접 만든 스캔이 있어야 실행된다.
 
 <br>
 
@@ -122,7 +126,8 @@ python scripts/rewear_parts_3d.py <스캔 폴더> <옷 이름> <결과 폴더>
 
 samples/                               시험에 쓴 원본
   A_photo/                             Qwen에 넣은 영상 장면 (후드티, 카고바지)
-  B_3d/                                PointNet++에 넣은 3D 옷과 촬영 장면 (플리스, 바지)
+  B_photo/                             촬영 영상의 장면 (플리스, 바지)
+  B_3d/                                위 영상을 복원해 PointNet++에 넣은 3D 옷
 
 results/                               그래프, 부위별 IoU 표, 학습 로그
 images/                                README 그림
